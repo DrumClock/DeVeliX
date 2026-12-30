@@ -1,6 +1,6 @@
 # Vypnutí Raspberry + MKS PWC, deska přes USB
 
-Vyplněno pro **RUMBA (ATmega2560)**. Doplň jen pin pípáku (`PIPAK`).
+Vyplněno pro **RUMBA (ATmega2560)**. Hodnoty jsou kompletní, jen ověř, že je pípák aktivní.
 
 **Co se stane po `M81`:** vychladnutí → odpočet 10 s → vypnutí Raspberry → 3 krátká pípnutí → PWC odpojí proud.
 
@@ -18,7 +18,7 @@ serial: /dev/serial/by-id/usb-Arduino__www.arduino.cc__Arduino_Mega_2560_5563231
 pin: PL4
 
 [output_pin beeper]
-pin: ...
+pin: PL5
 ```
 
 | Hodnota | Kde ji vzít |
@@ -65,7 +65,7 @@ sudo tee /usr/lib/systemd/system-shutdown/pwc-off >/dev/null <<'EOF'
 #!/bin/sh
 DESKA=/dev/serial/by-id/usb-Arduino__www.arduino.cc__Arduino_Mega_2560_5563231353835110D111-if00
 PIN=PL4
-PIPAK=
+PIPAK=PL5
 
 [ "$1" = "poweroff" ] || exit 0
 sync
